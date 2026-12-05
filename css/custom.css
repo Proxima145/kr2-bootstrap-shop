@@ -6,6 +6,7 @@
   --shop-panel: #f2eee3;
   --shop-edge: #ded8c8;
   --shop-focus: #8b4e2e;
+  --shop-header-height: 4.5rem;
   --bs-body-color: var(--shop-ink);
   --bs-body-bg: var(--shop-paper);
   --bs-secondary-color: #536055;
@@ -16,6 +17,8 @@
 }
 
 main { min-height: 63vh; }
+
+html { scroll-padding-top: calc(var(--shop-header-height) + 0.5rem); }
 
 a { text-underline-offset: 0.2em; }
 
@@ -38,6 +41,21 @@ a { text-underline-offset: 0.2em; }
 }
 
 .site-header { background: var(--shop-paper); }
+
+.shop-order-menu__items { --bs-dropdown-min-width: 13rem; }
+
+.back-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1015;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.35rem;
+}
 
 .site-header .nav-link { color: var(--bs-secondary-color); }
 
@@ -80,7 +98,7 @@ a { text-underline-offset: 0.2em; }
   --bs-btn-focus-shadow-rgb: 51, 94, 73;
 }
 
-.site-header .btn[aria-current="page"] {
+.shop-order-menu:has([aria-current="page"]) .shop-order-menu__toggle {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--shop-green);
 }
@@ -184,9 +202,45 @@ a { text-underline-offset: 0.2em; }
   outline-offset: 3px;
 }
 
-.catalog-section:has(#category-drinks:checked) .catalog-item:not([data-category="drinks"]),
-.catalog-section:has(#category-table:checked) .catalog-item:not([data-category="table"]),
-.catalog-section:has(#category-decor:checked) .catalog-item:not([data-category="decor"]) {
+.catalog-filter {
+  position: sticky;
+  top: var(--shop-header-height);
+  z-index: 1010;
+  max-height: 46vh;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--shop-edge);
+  border-radius: 0.75rem;
+  background: var(--shop-paper);
+}
+
+.catalog-filter__categories { margin: 0; }
+
+.catalog-filter__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.catalog-filter__field { min-width: 0; }
+.catalog-filter__favorites { align-self: end; }
+
+.catalog-item__favorite[aria-pressed="true"] {
+  color: #fff;
+  background: var(--shop-green-dark);
+}
+
+@media (max-width: 575.98px) {
+  .catalog-filter { padding: 0.5rem 0.75rem; }
+  .catalog-filter__controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-filter__favorites { grid-column: 1 / -1; margin-bottom: 0; }
+}
+
+.catalog-section:not(.catalog-section--interactive):has(#category-drinks:checked) .catalog-item:not([data-category="drinks"]),
+.catalog-section:not(.catalog-section--interactive):has(#category-table:checked) .catalog-item:not([data-category="table"]),
+.catalog-section:not(.catalog-section--interactive):has(#category-decor:checked) .catalog-item:not([data-category="decor"]) {
   display: none;
 }
 

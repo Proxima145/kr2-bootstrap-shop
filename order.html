@@ -13,7 +13,7 @@
 </head>
 <body id="top">
   <a class="visually-hidden-focusable skip-link" href="#main">К содержимому</a>
-  <header class="border-bottom site-header">
+  <header class="border-bottom sticky-top site-header">
     <nav class="navbar navbar-expand-md py-3" aria-label="Основная навигация">
       <div class="container">
         <a class="navbar-brand wordmark" href="index.html" aria-label="Слой, главная">слой<span>.</span></a>
@@ -27,7 +27,13 @@
             <li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
           </ul>
-          <a class="btn btn-outline-primary mt-2 mt-md-0" href="order.html" aria-current="page">Оставить заявку</a>
+          <div class="dropdown shop-order-menu mt-2 mt-md-0">
+            <button class="btn btn-outline-primary dropdown-toggle shop-order-menu__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Заказ товара</button>
+            <ul class="dropdown-menu dropdown-menu-end shop-order-menu__items">
+              <li><a class="dropdown-item shop-order-menu__link" href="catalog.html">Выбрать в каталоге</a></li>
+              <li><a class="dropdown-item shop-order-menu__link" href="order.html" data-order-link aria-current="page">Открыть форму заявки</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -75,6 +81,10 @@
                     <option value="para">Набор «Утро»</option>
                   </select>
                 </div>
+                <div class="col-12 col-md-6 order-form__quantity" data-order-enhancement hidden>
+                  <label class="form-label" for="order-quantity">Количество *</label>
+                  <input class="form-control" id="order-quantity" name="quantity" type="number" min="1" step="1" value="1">
+                </div>
                 <div class="col-12">
                   <label class="form-label" for="comment">Комментарий</label>
                   <textarea class="form-control" id="comment" name="comment" rows="4" maxlength="500"></textarea>
@@ -86,6 +96,10 @@
                   </div>
                 </div>
                 <div class="col-12 mt-4">
+                  <div class="order-summary border rounded-3 p-3 mb-3" data-order-enhancement hidden>
+                    <p class="mb-1">Цена за штуку <span class="order-summary__price" id="order-unit-price">—</span></p>
+                    <p class="mb-0"><label class="fw-semibold" for="order-total">Итого</label> <output class="order-summary__total" id="order-total" for="order-item order-quantity" aria-live="polite">—</output></p>
+                  </div>
                   <button class="btn btn-primary" type="submit" value="complete">Отправить заявку</button>
                 </div>
               </div>
@@ -124,5 +138,6 @@
       </div>
     </div>
   </footer>
+  <a class="btn btn-primary back-top" href="#top" aria-label="Вернуться наверх" title="Наверх"><span aria-hidden="true">↑</span></a>
 </body>
 </html>
