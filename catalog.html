@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="css/custom.css">
   <link rel="icon" href="images/oves.webp" type="image/webp">
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/shop.js" defer></script>
 </head>
 <body id="top">
   <a class="visually-hidden-focusable skip-link" href="#main">К содержимому</a>
-  <header class="border-bottom site-header">
+  <header class="border-bottom sticky-top site-header">
     <nav class="navbar navbar-expand-md py-3" aria-label="Основная навигация">
       <div class="container">
         <a class="navbar-brand wordmark" href="index.html" aria-label="Слой, главная">слой<span>.</span></a>
@@ -26,7 +27,13 @@
             <li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
           </ul>
-          <a class="btn btn-outline-primary mt-2 mt-md-0" href="order.html">Оставить заявку</a>
+          <div class="dropdown shop-order-menu mt-2 mt-md-0">
+            <button class="btn btn-outline-primary dropdown-toggle shop-order-menu__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Заказ товара</button>
+            <ul class="dropdown-menu dropdown-menu-end shop-order-menu__items">
+              <li><a class="dropdown-item shop-order-menu__link" href="catalog.html">Выбрать в каталоге</a></li>
+              <li><a class="dropdown-item shop-order-menu__link" href="order.html" data-order-link>Открыть форму заявки</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -41,23 +48,45 @@
       </nav>
       <h1 class="shop-display mb-2" id="catalog-title">Каталог</h1>
       <div class="alert shop-alert my-4" role="note">У изделий из одной серии оттенок глазури может немного отличаться.</div>
-      <fieldset class="mb-4">
-        <legend class="h6 mb-2">Вид изделия</legend>
-        <div class="d-flex flex-wrap gap-2">
-          <input class="btn-check" type="radio" name="product-category" id="category-all" checked>
-          <label class="btn btn-outline-primary" for="category-all">Все изделия</label>
-          <input class="btn-check" type="radio" name="product-category" id="category-drinks">
-          <label class="btn btn-outline-primary" for="category-drinks">Кружки и чашки</label>
-          <input class="btn-check" type="radio" name="product-category" id="category-table">
-          <label class="btn btn-outline-primary" for="category-table">Столовая посуда</label>
-          <input class="btn-check" type="radio" name="product-category" id="category-decor">
-          <label class="btn btn-outline-primary" for="category-decor">Вазы и кувшины</label>
+      <section class="catalog-filter mb-4" aria-label="Фильтры каталога">
+        <fieldset class="catalog-filter__categories">
+          <legend class="h6 mb-2">Вид изделия</legend>
+          <div class="d-flex flex-wrap gap-2">
+            <input class="btn-check" type="radio" name="product-category" id="category-all" checked>
+            <label class="btn btn-outline-primary" for="category-all">Все изделия</label>
+            <input class="btn-check" type="radio" name="product-category" id="category-drinks">
+            <label class="btn btn-outline-primary" for="category-drinks">Кружки и чашки</label>
+            <input class="btn-check" type="radio" name="product-category" id="category-table">
+            <label class="btn btn-outline-primary" for="category-table">Столовая посуда</label>
+            <input class="btn-check" type="radio" name="product-category" id="category-decor">
+            <label class="btn btn-outline-primary" for="category-decor">Вазы и кувшины</label>
+          </div>
+        </fieldset>
+        <div class="catalog-filter__controls" data-catalog-controls hidden>
+          <div class="catalog-filter__field">
+            <label class="form-label mb-1" for="catalog-search">Поиск по названию</label>
+            <input class="form-control form-control-sm" id="catalog-search" type="search" placeholder="Например, пиала">
+          </div>
+          <div class="catalog-filter__field">
+            <label class="form-label mb-1" for="catalog-sort">Сортировка</label>
+            <select class="form-select form-select-sm" id="catalog-sort">
+              <option value="">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+            </select>
+          </div>
+          <label class="form-check catalog-filter__favorites">
+            <input class="form-check-input" id="catalog-favorites" type="checkbox">
+            <span class="form-check-label">Только избранное</span>
+          </label>
         </div>
-      </fieldset>
+      </section>
       <section aria-labelledby="items-title">
         <h2 class="visually-hidden" id="items-title">Изделия</h2>
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="drinks">
+        <p class="catalog-results small text-body-secondary" role="status" hidden></p>
+        <p class="alert shop-alert" id="catalog-empty" hidden>По этим условиям ничего не найдено.</p>
+        <div class="row g-4" id="catalog-items">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="oves" data-category="drinks">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/oves.webp" width="510" height="510" alt="Песочная кружка с крапинками и широкой ручкой" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -70,11 +99,12 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>1 590 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=oves" aria-label="Подробнее о товаре Кружка «Овёс»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="table">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="zarya" data-category="table">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/zarya.webp" width="510" height="510" alt="Глянцевая терракотовая пиала на розовом фоне" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -87,11 +117,12 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>1 790 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=zarya" aria-label="Подробнее о товаре Пиала «Заря»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="table">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="shalfei" data-category="table">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/shalfei.webp" width="510" height="510" alt="Матовая серо-зелёная тарелка с приподнятым бортиком" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -104,11 +135,12 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>1 690 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=shalfei" aria-label="Подробнее о товаре Тарелка «Шалфей»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="decor">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="mel" data-category="decor">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/mel.webp" width="510" height="510" alt="Небольшая молочная ваза с узким горлышком" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -121,11 +153,12 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>2 490 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=mel" aria-label="Подробнее о товаре Ваза «Мел»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="decor">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="sumerki" data-category="decor">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/sumerki.webp" width="510" height="510" alt="Тёмно-синий кувшин с изогнутой ручкой" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -138,11 +171,12 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>2 790 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=sumerki" aria-label="Подробнее о товаре Кувшин «Сумерки»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="drinks">
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-item="para" data-category="drinks">
             <article class="card h-100 shop-card">
               <img class="card-img-top" src="images/para.webp" width="510" height="510" alt="Пара маленьких чашек кремового и терракотового цвета" loading="lazy">
               <div class="card-body d-flex flex-column p-3 p-xl-4">
@@ -155,6 +189,7 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
                   <strong>2 290 ₽</strong>
                   <a class="btn btn-outline-primary btn-sm" href="product.html?item=para" aria-label="Подробнее о товаре Набор «Утро»">Подробнее</a>
+                  <button class="btn btn-outline-primary btn-sm catalog-item__favorite" type="button" aria-pressed="false" hidden>В избранное</button>
                 </div>
               </div>
             </article>
@@ -180,5 +215,6 @@
       </div>
     </div>
   </footer>
+  <a class="btn btn-primary back-top" href="#top" aria-label="Вернуться наверх" title="Наверх"><span aria-hidden="true">↑</span></a>
 </body>
 </html>

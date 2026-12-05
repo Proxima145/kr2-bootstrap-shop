@@ -13,7 +13,7 @@
 </head>
 <body id="top">
   <a class="visually-hidden-focusable skip-link" href="#main">К содержимому</a>
-  <header class="border-bottom site-header">
+  <header class="border-bottom sticky-top site-header">
     <nav class="navbar navbar-expand-md py-3" aria-label="Основная навигация">
       <div class="container">
         <a class="navbar-brand wordmark" href="index.html" aria-label="Слой, главная">слой<span>.</span></a>
@@ -27,7 +27,13 @@
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="product.html">Товар</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
           </ul>
-          <a class="btn btn-outline-primary mt-2 mt-md-0" href="order.html">Оставить заявку</a>
+          <div class="dropdown shop-order-menu mt-2 mt-md-0">
+            <button class="btn btn-outline-primary dropdown-toggle shop-order-menu__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Заказ товара</button>
+            <ul class="dropdown-menu dropdown-menu-end shop-order-menu__items">
+              <li><a class="dropdown-item shop-order-menu__link" href="catalog.html">Выбрать в каталоге</a></li>
+              <li><a class="dropdown-item shop-order-menu__link" href="order.html" data-order-link>Открыть форму заявки</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -245,5 +251,6 @@
       </div>
     </div>
   </footer>
+  <a class="btn btn-primary back-top" href="#top" aria-label="Вернуться наверх" title="Наверх"><span aria-hidden="true">↑</span></a>
 </body>
 </html>
